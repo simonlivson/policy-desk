@@ -17,18 +17,19 @@ def error_detail(response: httpx.Response, fallback: str) -> str:
     return detail if isinstance(detail, str) and detail.strip() else fallback
 
 
-st.set_page_config(page_title="Policy Desk", page_icon="📄")
+st.set_page_config(page_title="Policy Desk", layout="centered", initial_sidebar_state="collapsed")
 st.title("Policy Desk")
-st.caption("Harbor & Pine · Fictional support policies · Verify sources before acting")
+st.caption("HARBOR & PINE  |  FICTIONAL SUPPORT WORKSPACE")
+st.markdown("Find the right policy. Check the source before acting.")
 try:
     health = CLIENT.get(API + "/health", timeout=3).raise_for_status().json()
-    st.caption("Mode: " + health["mode"])
 except httpx.HTTPError:
     st.error("The API is unavailable. Start FastAPI first and check POLICY_API.")
     st.stop()
 
 with st.sidebar:
-    st.header("Document library")
+    st.header("Policy library")
+    st.caption("Demo data only. Search mode: " + health["mode"])
     file = st.file_uploader("Add a fictional PDF or TXT (2 MiB max)", type=["pdf", "txt"])
     if st.button("Index document", disabled=file is None):
         try:
@@ -45,7 +46,8 @@ with st.sidebar:
     except httpx.HTTPError:
         st.warning("Could not load the library.")
 
-prompt = st.text_area("Ask a question", value=DAMAGE, max_chars=350)
+st.subheader("Search the policy library")
+prompt = st.text_area("Ask a question", value=DAMAGE, max_chars=350, height=100)
 if st.button("Search & summarize", type="primary"):
     try:
         with st.spinner("Searching policy documents…"):
@@ -59,11 +61,12 @@ if st.button("Search & summarize", type="primary"):
         st.error("Could not reach the API or it timed out while initializing a model.")
 if result := st.session_state.get("answer"):
     if result["abstained"]:
+        st.subheader("Not enough evidence")
         st.warning(result["answer"])
     else:
-        st.subheader("Answer")
+        st.subheader("Answer from the policy library")
         st.text(result["answer"])
-        st.subheader("Sources")
+        st.subheader("Check the sources")
         for s in result["sources"]:
             with st.expander(f"{s['document']} · Page {s['page']} · Passage {s['number']}"
                              + (" · used" if s["used"] else ""), expanded=s["used"]):
