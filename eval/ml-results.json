@@ -14,21 +14,20 @@
       "recall_at_3": 1.0
     }
   },
-  "rouge_l_f1": 0.51414,
-  "smoothed_sentence_bleu": 0.32409,
-  "raw_generation_rouge_l_f1": 0.30662,
-  "raw_generation_smoothed_sentence_bleu": 0.15928,
+  "rouge_l_f1": 0.49963,
+  "smoothed_sentence_bleu": 0.31891,
+  "raw_generation_rouge_l_f1": 0.23004,
+  "raw_generation_smoothed_sentence_bleu": 0.14782,
   "synthesis_counts": {
-    "flan-t5+verbatim": 6,
-    "extractive-after-flan": 11,
+    "extractive-after-flan": 17,
     "none": 5
   },
-  "conditional_reference_perplexity_mean": 7.29723,
+  "conditional_reference_perplexity_mean": 6.16185,
   "perplexity_count": 17,
   "abstained_unanswerable": 4,
   "abstained_answerable": 1,
-  "warm_query_median_ms": 63.19,
-  "warm_query_p95_ms": 292.88,
+  "warm_query_median_ms": 127.82,
+  "warm_query_p95_ms": 537.16,
   "notes": "Answerable-only retrieval and overlap metrics; answer abstentions scored 0 on overlap. Toy fictional corpus, author-written labels, not independent human review.",
   "observations": [
     {
@@ -49,10 +48,10 @@
         ]
       },
       "answer": "Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label.",
-      "latency_ms": 269.34,
+      "latency_ms": 170.83,
       "abstained": false,
-      "synthesis": "flan-t5+verbatim",
-      "generation_draft": "Recommendations: Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label."
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Refuses to notify the carrier or the carrier."
     },
     {
       "question": "Can I return an unused item? What is the return window?",
@@ -71,11 +70,11 @@
           "returns.txt:4"
         ]
       },
-      "answer": "Standard returns must be unused and in original packaging.",
-      "latency_ms": 72.78,
+      "answer": "Customers can request a return within 30 calendar days after delivery. Standard returns must be unused and in original packaging.",
+      "latency_ms": 164.38,
       "abstained": false,
-      "synthesis": "flan-t5+verbatim",
-      "generation_draft": "Standard returns must be unused and in original packaging."
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Expenses are not included in the return."
     },
     {
       "question": "Which final sale products cannot be returned for a change of mind?",
@@ -95,10 +94,10 @@
         ]
       },
       "answer": "Items marked Final Sale, personalized products and digital gift cards cannot be returned for a change of mind. Defective merchandise should be handled under the damaged-item or warranty policy, not the change-of-mind policy.",
-      "latency_ms": 31.51,
+      "latency_ms": 234.78,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "Final sale products"
+      "generation_draft": "Expenses: Items marked Final Sale, personalized products and digital gift cards"
     },
     {
       "question": "When is a refund sent after the returned item is accepted?",
@@ -118,7 +117,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 2.54,
+      "latency_ms": 4.07,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null
@@ -141,10 +140,10 @@
         ]
       },
       "answer": "The customer pays $8 for the standard return label, deducted from the refund. Harbor & Pine covers return shipping when it sent the wrong item.",
-      "latency_ms": 40.32,
+      "latency_ms": 157.23,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "Harbor & Pine covers"
+      "generation_draft": "Expenses are not included in the price."
     },
     {
       "question": "Who pays return shipping when you send the wrong item?",
@@ -165,7 +164,7 @@
         ]
       },
       "answer": "The customer pays $8 for the standard return label, deducted from the refund. Harbor & Pine covers return shipping when it sent the wrong item.",
-      "latency_ms": 34.75,
+      "latency_ms": 103.42,
       "abstained": false,
       "synthesis": "extractive-after-flan",
       "generation_draft": "Harbor & Pine"
@@ -188,10 +187,10 @@
         ]
       },
       "answer": "Harbor & Pine ships to mainland United States addresses only. Once verified, Harbor & Pine sends a replacement or offers a refund if stock is unavailable.",
-      "latency_ms": 49.46,
+      "latency_ms": 100.59,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "Shipments"
+      "generation_draft": "Contingent shipping destinations"
     },
     {
       "question": "How much does expedited shipping cost and how long does it take?",
@@ -210,11 +209,11 @@
           "delivery.txt:3"
         ]
       },
-      "answer": "Standard shipping costs $6 and usually takes 4 to 7 business days after dispatch. Expedited shipping costs $14 and usually takes 2 to 3 business days after dispatch. Shipping estimates are not guarantees.",
-      "latency_ms": 292.88,
+      "answer": "Standard shipping costs $6 and usually takes 4 to 7 business days after dispatch. Expedited shipping costs $14 and usually takes 2 to 3 business days after dispatch.",
+      "latency_ms": 1057.22,
       "abstained": false,
-      "synthesis": "flan-t5+verbatim",
-      "generation_draft": "Standard shipping costs $6 and usually takes 4 to 7 business days after dispatch. Expedited shipping costs $14 and usually takes 2 to 3 business days after dispatch. Shipping estimates are not guarantees."
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Expenses: $14 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4 + $4"
     },
     {
       "question": "Tracking says delivered but my parcel is missing. What should I do?",
@@ -234,10 +233,10 @@
         ]
       },
       "answer": "If a tracking link says delivered but the parcel is missing, wait 24 hours and check with neighbors and the carrier. If still missing, contact support with your order number and tracking number.",
-      "latency_ms": 121.71,
+      "latency_ms": 203.14,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "If a tracking link says delivered, you should check with your order number and tracking number."
+      "generation_draft": "Reporting a missing item or wrong item within 7 calendar days."
     },
     {
       "question": "How long do I have to change the shipping address?",
@@ -257,10 +256,10 @@
         ]
       },
       "answer": "Support can edit a shipping address within 2 hours of placing the order, provided the order has not entered packing. Once packing starts, the warehouse cannot change the address.",
-      "latency_ms": 173.36,
+      "latency_ms": 223.85,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "Using a syringe, you can use the syringe to create a shipping address."
+      "generation_draft": "Mailboxes and other items are not allowed in the e-mail."
     },
     {
       "question": "How soon after placing an order can I cancel it?",
@@ -280,10 +279,10 @@
         ]
       },
       "answer": "Customers may cancel within 1 hour after order placement if packing has not begun. After packing begins, the cancellation request cannot be accepted.",
-      "latency_ms": 93.36,
+      "latency_ms": 152.23,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "Depending on the size of the order, the cancellation may be delayed."
+      "generation_draft": "Upon arrival, the order is ready for delivery."
     },
     {
       "question": "I received a wrong item. What documents do I need to contact support?",
@@ -302,11 +301,11 @@
           "delivery.txt:3"
         ]
       },
-      "answer": "Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label.",
-      "latency_ms": 227.05,
+      "answer": "Contact support about a missing item or wrong item within 7 calendar days. Report a damaged item within 7 calendar days of delivery.",
+      "latency_ms": 87.76,
       "abstained": false,
-      "synthesis": "flan-t5+verbatim",
-      "generation_draft": "Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label."
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "a tracking link"
     },
     {
       "question": "What are email support hours on weekdays?",
@@ -326,10 +325,10 @@
         ]
       },
       "answer": "Email support is staffed Monday to Friday, 9 a.m. to 5 p.m. Eastern Time, excluding US public holidays. Standard email response time is one business day.",
-      "latency_ms": 61.4,
+      "latency_ms": 537.16,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "Messages are canceled and cancelled."
+      "generation_draft": "Mailbox support hours on weekdays: Monday to Friday, 9 a.m. to 5 p.m. Eastern Time, excluding US public holidays."
     },
     {
       "question": "Does the warranty cover accidental damage?",
@@ -349,10 +348,10 @@
         ]
       },
       "answer": "A warranty claim does not automatically entitle the customer to a refund. Normal wear, accidental damage and unauthorized repairs are excluded.",
-      "latency_ms": 25.94,
+      "latency_ms": 70.2,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "No"
+      "generation_draft": "a."
     },
     {
       "question": "What proof must I provide in a warranty claim?",
@@ -372,10 +371,10 @@
         ]
       },
       "answer": "For a warranty claim, provide proof of purchase, the product name and photos showing the defect. A warranty claim does not automatically entitle the customer to a refund.",
-      "latency_ms": 64.98,
+      "latency_ms": 232.8,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "a product name and photos showing the defect"
+      "generation_draft": "a warranty claim does not automatically answer the customer to a refund. Limited warranty"
     },
     {
       "question": "How can I request an export of my account data?",
@@ -395,10 +394,10 @@
         ]
       },
       "answer": "An account holder may request a copy of their account data by contacting support from their registered email. A verified data export is provided within 30 calendar days.",
-      "latency_ms": 66.37,
+      "latency_ms": 82.44,
       "abstained": false,
       "synthesis": "extractive-after-flan",
-      "generation_draft": "Confirmation of account data is required."
+      "generation_draft": "a return request"
     },
     {
       "question": "Do digital gift cards expire?",
@@ -417,11 +416,11 @@
           "returns.txt:2"
         ]
       },
-      "answer": "A digital gift card does not expire and can be redeemed only at Harbor & Pine online checkout.",
-      "latency_ms": 406.54,
+      "answer": "A digital gift card does not expire and can be redeemed only at Harbor & Pine online checkout. Gift cards cannot be reloaded, exchanged for cash or returned for a change of mind.",
+      "latency_ms": 88.67,
       "abstained": false,
-      "synthesis": "flan-t5+verbatim",
-      "generation_draft": "A digital gift card does not expire and can be redeemed only at Harbor & Pine online checkout. Gift cards cannot be redeemed, exchanged for cash or returned for a change of mind."
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Digital gift cards expire"
     },
     {
       "question": "How long before loyalty credits expire?",
@@ -440,11 +439,11 @@
           "returns.txt:1"
         ]
       },
-      "answer": "Loyalty credits expire 180 days after they are earned.",
-      "latency_ms": 84.9,
+      "answer": "Loyalty credits expire 180 days after they are earned. Expired loyalty credits are not automatically reinstated.",
+      "latency_ms": 218.11,
       "abstained": false,
-      "synthesis": "flan-t5+verbatim",
-      "generation_draft": "Loyalty credits expire 180 days after they are earned."
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Expired loyalty credits expire 180 days after they are earned."
     },
     {
       "question": "Do you offer a student discount?",
@@ -462,7 +461,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 2.15,
+      "latency_ms": 2.86,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null
@@ -483,7 +482,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 1.83,
+      "latency_ms": 3.29,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null
@@ -504,7 +503,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 1.73,
+      "latency_ms": 2.99,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null
@@ -525,7 +524,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 1.84,
+      "latency_ms": 3.37,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null

@@ -16,13 +16,14 @@ import numpy as np
 from pypdf import PdfReader
 from sklearn.feature_extraction.text import TfidfVectorizer
 
+from .chunking import chunk_page
+from .document_text import parse_docx, remove_pdf_margins
+
 ROOT = Path(__file__).resolve().parent.parent
 ABSTAIN = "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting."
-SUPPORTED = {"pdf", "txt"}
+SUPPORTED = {"pdf", "txt", "docx"}
 MAX_BYTES = 2 * 1024 * 1024
 MAX_PAGES = 25
-MAX_WORDS = 120
-OVERLAP = 25
 
 
 @dataclass(frozen=True)
@@ -34,19 +35,6 @@ class Passage:
     text: str
 
 
-def chunk_page(text: str) -> list[str]:
-    # Keep all words, with enough overlap to recover sentences at boundaries.
-    words = text.split()
-    if not words:
-        return []
-    chunks = []
-    for start in range(0, len(words), MAX_WORDS - OVERLAP):
-        chunks.append(" ".join(words[start:start + MAX_WORDS]))
-        if start + MAX_WORDS >= len(words):
-            break
-    return chunks
-
-
 def extract(filename: str, data: bytes) -> list[tuple[int, str]]:
     """Normalize whitespace, preserve source page, and reject unsupported scans."""
     from io import BytesIO
@@ -54,7 +42,7 @@ def extract(filename: str, data: bytes) -> list[tuple[int, str]]:
         raise ValueError("Upload is larger than 2 MiB.")
     suffix = filename.rsplit(".", 1)[-1].lower()
     if suffix not in SUPPORTED:
-        raise ValueError("Use a text-based PDF or a UTF-8 TXT file.")
+        raise ValueError("Use a text-based PDF, Word DOCX, or UTF-8 TXT file.")
     try:
         if suffix == "pdf":
             doc = PdfReader(BytesIO(data))
@@ -62,7 +50,11 @@ def extract(filename: str, data: bytes) -> list[tuple[int, str]]:
                 raise ValueError("Password-protected PDFs are not supported.")
             if len(doc.pages) > MAX_PAGES:
                 raise ValueError("PDF has more than 25 pages.")
-            pages = [p.extract_text() or "" for p in doc.pages]
+            pages = remove_pdf_margins([p.extract_text() or "" for p in doc.pages])
+        elif suffix == "docx":
+            pages = parse_docx(data)
+            if len(pages) > MAX_PAGES:
+                raise ValueError("Word document has more than 25 logical sections.")
         else:
             # Form feeds let fixture authors express page boundaries in plain text.
             pages = data.decode("utf-8-sig").split("\f")
@@ -73,10 +65,11 @@ def extract(filename: str, data: bytes) -> list[tuple[int, str]]:
     except Exception as exc:
         if isinstance(exc, ValueError):
             raise
-        raise ValueError("Could not read this PDF.") from exc
+        raise ValueError(f"Could not read this {suffix.upper()} file.") from exc
     out = [(i, chunk) for i, page in enumerate(pages, 1) for chunk in chunk_page(page)]
     if not out:
-        raise ValueError("No machine-readable text found. Scanned PDFs need OCR first.")
+        hint = " Scanned PDFs need OCR first." if suffix == "pdf" else ""
+        raise ValueError("No machine-readable text found." + hint)
     if len(out) > 500:
         raise ValueError("Document produced more than 500 passages.")
     return out
@@ -243,8 +236,8 @@ class Desk:
         return " ".join(row[3] for row in sorted(best, key=lambda row: (row[1], row[2])))
 
     def generation_input(self, question: str, passages: list[Passage]) -> str:
-        context = "\n".join(p.text for p in passages[:2])
-        return f"question: {question} context: {context}"
+        from .cpu_models import pack_generation_prompt
+        return pack_generation_prompt(question, [p.text for p in passages])
 
     @staticmethod
     def exact_evidence(draft: str, passages: list[Passage]) -> str:
@@ -278,7 +271,7 @@ class Desk:
         if abstained:
             response, synthesis = ABSTAIN, "none"
         elif self.mode == "ml":
-            draft = self.generate(question, evidence)
+            draft = self.generate(question, [p for p, _ in matches])
             response = self.exact_evidence(draft, evidence)
             synthesis = "flan-t5+verbatim"
             if not response:

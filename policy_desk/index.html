@@ -9,7 +9,7 @@
 <form id="query"><label for="question">What do you need to know?</label><textarea required maxlength="350" id="question">My parcel arrived damaged. How soon should I report it, and what proof do I need?</textarea><button>Search &amp; summarize</button></form>
 <article id="result" hidden aria-live="polite"><h2 id="caption">Answer</h2><p id="answer"></p><p id="meta"></p><div id="sources"></div></article>
 </section>
-<aside class="card"><h2>Document library</h2><ul id="docs"></ul><form id="upload"><label for="file">Add a fictional PDF or TXT (2 MiB max)</label><input id="file" name="file" type="file" accept=".pdf,.txt" required><button>Index document</button><small id="uploadstatus" aria-live="polite"></small></form>
+<aside class="card"><h2>Document library</h2><ul id="docs"></ul><form id="upload"><label for="file">Add a fictional PDF, DOCX or TXT (2 MiB max)</label><input id="file" name="file" type="file" accept=".pdf,.docx,.txt" required><button>Index document</button><small id="uploadstatus" aria-live="polite"></small></form>
 <small>Demo only. Never upload real customer information. AI summaries are not policy decisions.</small></aside>
 </main>
 <script>
@@ -45,7 +45,7 @@ $('query').addEventListener('submit',async e=>{
       const title=document.createElement('h2');title.textContent='Sources';$('sources').append(title);
       for(const s of d.sources){
         const detail=document.createElement('details'), sum=document.createElement('summary'), p=document.createElement('p');
-        sum.textContent=s.document+' · Page '+s.page+' · Passage '+s.number+(s.used?' · used':'');p.textContent=s.text;
+        sum.textContent=s.document+(s.document.toLowerCase().endsWith('.docx')?' · Section ':' · Page ')+s.page+' · Passage '+s.number+(s.used?' · used':'');p.textContent=s.text;
         detail.open=s.used;detail.append(sum,p);$('sources').append(detail);
       }
     }
