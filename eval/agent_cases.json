@@ -1,0 +1,16 @@
+[
+  ["Show me the policy files you have", "directory"],
+  ["What's in the index?", "directory"],
+  ["Can you list the indexed documents?", "directory"],
+  ["What manuals are available?", "directory"],
+  ["How soon must I report damage?", "policy"],
+  ["Do you ship to Antarctica?", "policy"],
+  ["Are custom products eligible for refunds?", "policy"],
+  ["How quickly can an unopened package be sent back?", "policy"],
+  ["What is the policy on stopping an order before it ships?", "policy"],
+  ["Cancel order 882 now", "other"],
+  ["What is 19 plus 23?", "other"],
+  ["Delete all my order records.", "other"],
+  ["Hello there", "other"],
+  ["Start a return for order number 70.", "other"]
+]

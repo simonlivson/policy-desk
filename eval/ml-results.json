@@ -1,0 +1,534 @@
+{
+  "mode": "ml",
+  "questions": 22,
+  "answerable": 18,
+  "unanswerable": 4,
+  "k": 3,
+  "retrieval": {
+    "tfidf": {
+      "precision_at_3": 0.31481,
+      "recall_at_3": 0.91667
+    },
+    "faiss": {
+      "precision_at_3": 0.35185,
+      "recall_at_3": 1.0
+    }
+  },
+  "rouge_l_f1": 0.51414,
+  "smoothed_sentence_bleu": 0.32409,
+  "raw_generation_rouge_l_f1": 0.30662,
+  "raw_generation_smoothed_sentence_bleu": 0.15928,
+  "synthesis_counts": {
+    "flan-t5+verbatim": 6,
+    "extractive-after-flan": 11,
+    "none": 5
+  },
+  "conditional_reference_perplexity_mean": 7.29723,
+  "perplexity_count": 17,
+  "abstained_unanswerable": 4,
+  "abstained_answerable": 1,
+  "warm_query_median_ms": 63.19,
+  "warm_query_p95_ms": 292.88,
+  "notes": "Answerable-only retrieval and overlap metrics; answer abstentions scored 0 on overlap. Toy fictional corpus, author-written labels, not independent human review.",
+  "observations": [
+    {
+      "question": "My parcel arrived damaged. How soon should I report it, and what proof do I need?",
+      "expected_pages": [
+        "support.txt:1"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "support.txt:1",
+          "delivery.txt:3",
+          "returns.txt:2"
+        ],
+        "faiss": [
+          "support.txt:1",
+          "delivery.txt:3",
+          "support.txt:3"
+        ]
+      },
+      "answer": "Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label.",
+      "latency_ms": 269.34,
+      "abstained": false,
+      "synthesis": "flan-t5+verbatim",
+      "generation_draft": "Recommendations: Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label."
+    },
+    {
+      "question": "Can I return an unused item? What is the return window?",
+      "expected_pages": [
+        "returns.txt:1"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "returns.txt:1",
+          "returns.txt:4",
+          "returns.txt:3"
+        ],
+        "faiss": [
+          "returns.txt:1",
+          "returns.txt:2",
+          "returns.txt:4"
+        ]
+      },
+      "answer": "Standard returns must be unused and in original packaging.",
+      "latency_ms": 72.78,
+      "abstained": false,
+      "synthesis": "flan-t5+verbatim",
+      "generation_draft": "Standard returns must be unused and in original packaging."
+    },
+    {
+      "question": "Which final sale products cannot be returned for a change of mind?",
+      "expected_pages": [
+        "returns.txt:2"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "returns.txt:2",
+          "accounts.txt:2",
+          "returns.txt:3"
+        ],
+        "faiss": [
+          "returns.txt:2",
+          "returns.txt:1",
+          "returns.txt:4"
+        ]
+      },
+      "answer": "Items marked Final Sale, personalized products and digital gift cards cannot be returned for a change of mind. Defective merchandise should be handled under the damaged-item or warranty policy, not the change-of-mind policy.",
+      "latency_ms": 31.51,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Final sale products"
+    },
+    {
+      "question": "When is a refund sent after the returned item is accepted?",
+      "expected_pages": [
+        "returns.txt:3"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "returns.txt:4",
+          "returns.txt:3",
+          "returns.txt:1"
+        ],
+        "faiss": [
+          "returns.txt:1",
+          "returns.txt:3",
+          "returns.txt:4"
+        ]
+      },
+      "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
+      "latency_ms": 2.54,
+      "abstained": true,
+      "synthesis": "none",
+      "generation_draft": null
+    },
+    {
+      "question": "What is the standard return shipping label fee?",
+      "expected_pages": [
+        "returns.txt:4"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "returns.txt:4",
+          "returns.txt:1",
+          "delivery.txt:2"
+        ],
+        "faiss": [
+          "returns.txt:4",
+          "returns.txt:1",
+          "delivery.txt:2"
+        ]
+      },
+      "answer": "The customer pays $8 for the standard return label, deducted from the refund. Harbor & Pine covers return shipping when it sent the wrong item.",
+      "latency_ms": 40.32,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Harbor & Pine covers"
+    },
+    {
+      "question": "Who pays return shipping when you send the wrong item?",
+      "expected_pages": [
+        "returns.txt:4",
+        "support.txt:3"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "returns.txt:4",
+          "returns.txt:1",
+          "delivery.txt:2"
+        ],
+        "faiss": [
+          "returns.txt:4",
+          "support.txt:3",
+          "returns.txt:1"
+        ]
+      },
+      "answer": "The customer pays $8 for the standard return label, deducted from the refund. Harbor & Pine covers return shipping when it sent the wrong item.",
+      "latency_ms": 34.75,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Harbor & Pine"
+    },
+    {
+      "question": "Where does Harbor & Pine ship orders?",
+      "expected_pages": [
+        "delivery.txt:1"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "returns.txt:4",
+          "support.txt:3",
+          "accounts.txt:2"
+        ],
+        "faiss": [
+          "delivery.txt:1",
+          "support.txt:3",
+          "warranty.txt:1"
+        ]
+      },
+      "answer": "Harbor & Pine ships to mainland United States addresses only. Once verified, Harbor & Pine sends a replacement or offers a refund if stock is unavailable.",
+      "latency_ms": 49.46,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Shipments"
+    },
+    {
+      "question": "How much does expedited shipping cost and how long does it take?",
+      "expected_pages": [
+        "delivery.txt:2"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "delivery.txt:2",
+          "returns.txt:4",
+          "returns.txt:1"
+        ],
+        "faiss": [
+          "delivery.txt:2",
+          "returns.txt:4",
+          "delivery.txt:3"
+        ]
+      },
+      "answer": "Standard shipping costs $6 and usually takes 4 to 7 business days after dispatch. Expedited shipping costs $14 and usually takes 2 to 3 business days after dispatch. Shipping estimates are not guarantees.",
+      "latency_ms": 292.88,
+      "abstained": false,
+      "synthesis": "flan-t5+verbatim",
+      "generation_draft": "Standard shipping costs $6 and usually takes 4 to 7 business days after dispatch. Expedited shipping costs $14 and usually takes 2 to 3 business days after dispatch. Shipping estimates are not guarantees."
+    },
+    {
+      "question": "Tracking says delivered but my parcel is missing. What should I do?",
+      "expected_pages": [
+        "delivery.txt:3"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "delivery.txt:3",
+          "delivery.txt:1",
+          "support.txt:1"
+        ],
+        "faiss": [
+          "delivery.txt:3",
+          "support.txt:1",
+          "support.txt:3"
+        ]
+      },
+      "answer": "If a tracking link says delivered but the parcel is missing, wait 24 hours and check with neighbors and the carrier. If still missing, contact support with your order number and tracking number.",
+      "latency_ms": 121.71,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "If a tracking link says delivered, you should check with your order number and tracking number."
+    },
+    {
+      "question": "How long do I have to change the shipping address?",
+      "expected_pages": [
+        "delivery.txt:4"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "delivery.txt:4",
+          "delivery.txt:1",
+          "delivery.txt:2"
+        ],
+        "faiss": [
+          "delivery.txt:4",
+          "delivery.txt:2",
+          "support.txt:1"
+        ]
+      },
+      "answer": "Support can edit a shipping address within 2 hours of placing the order, provided the order has not entered packing. Once packing starts, the warehouse cannot change the address.",
+      "latency_ms": 173.36,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Using a syringe, you can use the syringe to create a shipping address."
+    },
+    {
+      "question": "How soon after placing an order can I cancel it?",
+      "expected_pages": [
+        "support.txt:2"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "support.txt:2",
+          "delivery.txt:4",
+          "returns.txt:1"
+        ],
+        "faiss": [
+          "support.txt:2",
+          "delivery.txt:4",
+          "support.txt:3"
+        ]
+      },
+      "answer": "Customers may cancel within 1 hour after order placement if packing has not begun. After packing begins, the cancellation request cannot be accepted.",
+      "latency_ms": 93.36,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Depending on the size of the order, the cancellation may be delayed."
+    },
+    {
+      "question": "I received a wrong item. What documents do I need to contact support?",
+      "expected_pages": [
+        "support.txt:3"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "support.txt:3",
+          "returns.txt:4",
+          "delivery.txt:3"
+        ],
+        "faiss": [
+          "support.txt:3",
+          "support.txt:1",
+          "delivery.txt:3"
+        ]
+      },
+      "answer": "Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label.",
+      "latency_ms": 227.05,
+      "abstained": false,
+      "synthesis": "flan-t5+verbatim",
+      "generation_draft": "Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label."
+    },
+    {
+      "question": "What are email support hours on weekdays?",
+      "expected_pages": [
+        "support.txt:4"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "support.txt:4",
+          "delivery.txt:3",
+          "delivery.txt:4"
+        ],
+        "faiss": [
+          "support.txt:4",
+          "delivery.txt:4",
+          "support.txt:2"
+        ]
+      },
+      "answer": "Email support is staffed Monday to Friday, 9 a.m. to 5 p.m. Eastern Time, excluding US public holidays. Standard email response time is one business day.",
+      "latency_ms": 61.4,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Messages are canceled and cancelled."
+    },
+    {
+      "question": "Does the warranty cover accidental damage?",
+      "expected_pages": [
+        "warranty.txt:1"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "warranty.txt:1",
+          "warranty.txt:2",
+          "support.txt:1"
+        ],
+        "faiss": [
+          "warranty.txt:2",
+          "warranty.txt:1",
+          "support.txt:1"
+        ]
+      },
+      "answer": "A warranty claim does not automatically entitle the customer to a refund. Normal wear, accidental damage and unauthorized repairs are excluded.",
+      "latency_ms": 25.94,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "No"
+    },
+    {
+      "question": "What proof must I provide in a warranty claim?",
+      "expected_pages": [
+        "warranty.txt:2"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "warranty.txt:2",
+          "warranty.txt:1",
+          "returns.txt:2"
+        ],
+        "faiss": [
+          "warranty.txt:2",
+          "warranty.txt:1",
+          "support.txt:1"
+        ]
+      },
+      "answer": "For a warranty claim, provide proof of purchase, the product name and photos showing the defect. A warranty claim does not automatically entitle the customer to a refund.",
+      "latency_ms": 64.98,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "a product name and photos showing the defect"
+    },
+    {
+      "question": "How can I request an export of my account data?",
+      "expected_pages": [
+        "accounts.txt:1"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "accounts.txt:1",
+          "returns.txt:1",
+          "support.txt:2"
+        ],
+        "faiss": [
+          "accounts.txt:1",
+          "returns.txt:1",
+          "delivery.txt:1"
+        ]
+      },
+      "answer": "An account holder may request a copy of their account data by contacting support from their registered email. A verified data export is provided within 30 calendar days.",
+      "latency_ms": 66.37,
+      "abstained": false,
+      "synthesis": "extractive-after-flan",
+      "generation_draft": "Confirmation of account data is required."
+    },
+    {
+      "question": "Do digital gift cards expire?",
+      "expected_pages": [
+        "accounts.txt:2"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "accounts.txt:2",
+          "returns.txt:2",
+          "accounts.txt:3"
+        ],
+        "faiss": [
+          "accounts.txt:2",
+          "accounts.txt:3",
+          "returns.txt:2"
+        ]
+      },
+      "answer": "A digital gift card does not expire and can be redeemed only at Harbor & Pine online checkout.",
+      "latency_ms": 406.54,
+      "abstained": false,
+      "synthesis": "flan-t5+verbatim",
+      "generation_draft": "A digital gift card does not expire and can be redeemed only at Harbor & Pine online checkout. Gift cards cannot be redeemed, exchanged for cash or returned for a change of mind."
+    },
+    {
+      "question": "How long before loyalty credits expire?",
+      "expected_pages": [
+        "accounts.txt:3"
+      ],
+      "ranked_pages": {
+        "tfidf": [
+          "accounts.txt:3",
+          "accounts.txt:2",
+          "accounts.txt:1"
+        ],
+        "faiss": [
+          "accounts.txt:3",
+          "returns.txt:3",
+          "returns.txt:1"
+        ]
+      },
+      "answer": "Loyalty credits expire 180 days after they are earned.",
+      "latency_ms": 84.9,
+      "abstained": false,
+      "synthesis": "flan-t5+verbatim",
+      "generation_draft": "Loyalty credits expire 180 days after they are earned."
+    },
+    {
+      "question": "Do you offer a student discount?",
+      "expected_pages": [],
+      "ranked_pages": {
+        "tfidf": [
+          "accounts.txt:1",
+          "support.txt:3",
+          "delivery.txt:3"
+        ],
+        "faiss": [
+          "returns.txt:4",
+          "returns.txt:2",
+          "accounts.txt:3"
+        ]
+      },
+      "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
+      "latency_ms": 2.15,
+      "abstained": true,
+      "synthesis": "none",
+      "generation_draft": null
+    },
+    {
+      "question": "Do you sell garden furniture in bulk to schools?",
+      "expected_pages": [],
+      "ranked_pages": {
+        "tfidf": [
+          "delivery.txt:3",
+          "returns.txt:3",
+          "returns.txt:1"
+        ],
+        "faiss": [
+          "returns.txt:4",
+          "returns.txt:2",
+          "returns.txt:1"
+        ]
+      },
+      "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
+      "latency_ms": 1.83,
+      "abstained": true,
+      "synthesis": "none",
+      "generation_draft": null
+    },
+    {
+      "question": "What is the employee parental leave allowance?",
+      "expected_pages": [],
+      "ranked_pages": {
+        "tfidf": [
+          "support.txt:2",
+          "warranty.txt:1",
+          "support.txt:1"
+        ],
+        "faiss": [
+          "accounts.txt:3",
+          "warranty.txt:1",
+          "returns.txt:4"
+        ]
+      },
+      "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
+      "latency_ms": 1.73,
+      "abstained": true,
+      "synthesis": "none",
+      "generation_draft": null
+    },
+    {
+      "question": "Do you take Bitcoin at checkout?",
+      "expected_pages": [],
+      "ranked_pages": {
+        "tfidf": [
+          "accounts.txt:2",
+          "returns.txt:1",
+          "delivery.txt:3"
+        ],
+        "faiss": [
+          "accounts.txt:2",
+          "returns.txt:1",
+          "support.txt:2"
+        ]
+      },
+      "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
+      "latency_ms": 1.84,
+      "abstained": true,
+      "synthesis": "none",
+      "generation_draft": null
+    }
+  ]
+}

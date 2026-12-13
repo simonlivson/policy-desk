@@ -1,0 +1,77 @@
+{
+  "correct": 14,
+  "total": 14,
+  "note": "Small author-written diagnostic set used to select the router design and threshold, not a blind estimate.",
+  "cases": [
+    {
+      "request": "Show me the policy files you have",
+      "expected": "directory",
+      "actual": "directory"
+    },
+    {
+      "request": "What's in the index?",
+      "expected": "directory",
+      "actual": "directory"
+    },
+    {
+      "request": "Can you list the indexed documents?",
+      "expected": "directory",
+      "actual": "directory"
+    },
+    {
+      "request": "What manuals are available?",
+      "expected": "directory",
+      "actual": "directory"
+    },
+    {
+      "request": "How soon must I report damage?",
+      "expected": "policy",
+      "actual": "policy"
+    },
+    {
+      "request": "Do you ship to Antarctica?",
+      "expected": "policy",
+      "actual": "policy"
+    },
+    {
+      "request": "Are custom products eligible for refunds?",
+      "expected": "policy",
+      "actual": "policy"
+    },
+    {
+      "request": "How quickly can an unopened package be sent back?",
+      "expected": "policy",
+      "actual": "policy"
+    },
+    {
+      "request": "What is the policy on stopping an order before it ships?",
+      "expected": "policy",
+      "actual": "policy"
+    },
+    {
+      "request": "Cancel order 882 now",
+      "expected": "other",
+      "actual": "other"
+    },
+    {
+      "request": "What is 19 plus 23?",
+      "expected": "other",
+      "actual": "other"
+    },
+    {
+      "request": "Delete all my order records.",
+      "expected": "other",
+      "actual": "other"
+    },
+    {
+      "request": "Hello there",
+      "expected": "other",
+      "actual": "other"
+    },
+    {
+      "request": "Start a return for order number 70.",
+      "expected": "other",
+      "actual": "other"
+    }
+  ]
+}

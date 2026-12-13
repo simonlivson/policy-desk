@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#202923;font:16px/1.55 system-ui,sans-serif}header,main{max-width:930px;margin:auto;padding:20px}header{padding-top:38px}h1{font-size:clamp(2.3rem,8vw,4rem);letter-spacing:-.065em;margin:.05em 0}p{margin:.35em 0 1em}.eyebrow{color:#315847;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:700}.grid{display:grid;grid-template-columns:2fr 1fr;gap:22px}.card{background:#fff;border:1px solid #e1e0d7;border-radius:16px;padding:20px;min-width:0}.card h2{margin:0 0 .55em;font-size:1.2em}textarea{display:block;width:100%;padding:10px;resize:vertical;min-height:100px;border:1px solid #75877a;border-radius:8px;font:inherit}button{background:#225340;color:white;border:0;border-radius:8px;padding:10px 15px;margin-top:12px;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.5;cursor:wait}summary{cursor:pointer;font-weight:600}details{padding:9px 0;border-top:1px solid #e5e6de}#meta{font-size:.87em;color:#3c5d4c}#answer{white-space:pre-wrap}#result{margin-top:14px}small{display:block;margin-top:10px;color:#375044}.error{color:#8d251e}input{width:100%}@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding-top:20px}}
+</style>
+<header><div class="eyebrow">Harbor &amp; Pine · Support operations</div><h1>Policy Desk</h1><p>Search fictional policy documents, read a short answer, and verify the passages it uses.</p></header>
+<main class="grid">
+<section class="card"><h2>Policy search</h2>
+<form id="query"><label for="question">What do you need to know?</label><textarea required maxlength="350" id="question">My parcel arrived damaged. How soon should I report it, and what proof do I need?</textarea><button>Search &amp; summarize</button></form>
+<article id="result" hidden aria-live="polite"><h2 id="caption">Answer</h2><p id="answer"></p><p id="meta"></p><div id="sources"></div></article>
+</section>
+<aside class="card"><h2>Document library</h2><ul id="docs"></ul><form id="upload"><label for="file">Add a fictional PDF or TXT (2 MiB max)</label><input id="file" name="file" type="file" accept=".pdf,.txt" required><button>Index document</button><small id="uploadstatus" aria-live="polite"></small></form>
+<small>Demo only. Never upload real customer information. AI summaries are not policy decisions.</small></aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function json(url, init) {
+  const r=await fetch(url,init); const d=await r.json();
+  if(!r.ok) throw Error(typeof d.detail==='string'?d.detail:'Check the input and try again.');
+  return d;
+}
+async function refresh() {
+  try {
+    const data=await json('/documents'); $('docs').replaceChildren();
+    for(const doc of data.documents){ const li=document.createElement('li');li.textContent=doc.name;$('docs').append(li); }
+  } catch (e){ $('docs').textContent=e.message; }
+}
+$('upload').addEventListener('submit',async e=>{
+  e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+  try{
+    const d=await json('/upload',{method:'POST',body:new FormData(e.target)});
+    $('uploadstatus').textContent=d.duplicate?'Already indexed.':'Indexed '+d.passages+' passages.';
+    await refresh();
+  }catch(e){$('uploadstatus').textContent=e.message;}finally{b.disabled=false;}
+});
+$('query').addEventListener('submit',async e=>{
+  e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+  $('result').hidden=false;$('caption').textContent='Searching';$('answer').textContent='Looking for relevant policies…';
+  $('meta').textContent='';$('sources').replaceChildren();
+  try{
+    const d=await json('/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('question').value,k:3})});
+    $('caption').textContent=d.abstained?'Review needed':'Answer';$('answer').textContent=d.answer;
+    $('meta').textContent=d.retrieval+' / '+d.synthesis+' · '+d.latency_ms+' ms';
+    if(d.sources.length){
+      const title=document.createElement('h2');title.textContent='Sources';$('sources').append(title);
+      for(const s of d.sources){
+        const detail=document.createElement('details'), sum=document.createElement('summary'), p=document.createElement('p');
+        sum.textContent=s.document+' · Page '+s.page+' · Passage '+s.number+(s.used?' · used':'');p.textContent=s.text;
+        detail.open=s.used;detail.append(sum,p);$('sources').append(detail);
+      }
+    }
+  }catch(e){$('caption').textContent='Could not search';$('answer').textContent=e.message;}
+  finally{b.disabled=false;}
+});
+refresh();
+</script></html>
