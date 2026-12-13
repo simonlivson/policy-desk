@@ -22,8 +22,8 @@
   "perplexity_count": 0,
   "abstained_unanswerable": 4,
   "abstained_answerable": 0,
-  "warm_query_median_ms": 0.58,
-  "warm_query_p95_ms": 0.75,
+  "warm_query_median_ms": 1.69,
+  "warm_query_p95_ms": 1.93,
   "notes": "Answerable-only retrieval and overlap metrics; answer abstentions scored 0 on overlap. Toy fictional corpus, author-written labels, not independent human review.",
   "observations": [
     {
@@ -39,7 +39,7 @@
         ]
       },
       "answer": "Report a damaged item within 7 calendar days of delivery. Include the order number and photos of the damaged item, the packaging and the shipping label.",
-      "latency_ms": 0.75,
+      "latency_ms": 1.93,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -57,7 +57,7 @@
         ]
       },
       "answer": "Standard returns must be unused and in original packaging. Harbor & Pine covers return shipping when it sent the wrong item.",
-      "latency_ms": 0.64,
+      "latency_ms": 1.74,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -75,7 +75,7 @@
         ]
       },
       "answer": "Items marked Final Sale, personalized products and digital gift cards cannot be returned for a change of mind. Defective merchandise should be handled under the damaged-item or warranty policy, not the change-of-mind policy.",
-      "latency_ms": 0.54,
+      "latency_ms": 1.71,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -93,7 +93,7 @@
         ]
       },
       "answer": "The customer pays $8 for the standard return label, deducted from the refund. Harbor & Pine covers return shipping when it sent the wrong item.",
-      "latency_ms": 0.67,
+      "latency_ms": 1.8,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -111,7 +111,7 @@
         ]
       },
       "answer": "The customer pays $8 for the standard return label, deducted from the refund. Harbor & Pine covers return shipping when it sent the wrong item.",
-      "latency_ms": 0.69,
+      "latency_ms": 1.66,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -130,7 +130,7 @@
         ]
       },
       "answer": "The customer pays $8 for the standard return label, deducted from the refund. Harbor & Pine covers return shipping when it sent the wrong item.",
-      "latency_ms": 0.69,
+      "latency_ms": 1.67,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -148,7 +148,7 @@
         ]
       },
       "answer": "Harbor & Pine covers return shipping when it sent the wrong item. Once verified, Harbor & Pine sends a replacement or offers a refund if stock is unavailable.",
-      "latency_ms": 0.66,
+      "latency_ms": 1.69,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -166,7 +166,7 @@
         ]
       },
       "answer": "Standard shipping costs $6 and usually takes 4 to 7 business days after dispatch. Expedited shipping costs $14 and usually takes 2 to 3 business days after dispatch.",
-      "latency_ms": 0.59,
+      "latency_ms": 1.84,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -184,7 +184,7 @@
         ]
       },
       "answer": "If a tracking link says delivered but the parcel is missing, wait 24 hours and check with neighbors and the carrier. If still missing, contact support with your order number and tracking number.",
-      "latency_ms": 0.65,
+      "latency_ms": 1.69,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -202,7 +202,7 @@
         ]
       },
       "answer": "Support can edit a shipping address within 2 hours of placing the order, provided the order has not entered packing. Once packing starts, the warehouse cannot change the address.",
-      "latency_ms": 0.62,
+      "latency_ms": 1.64,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -220,7 +220,7 @@
         ]
       },
       "answer": "Customers may cancel within 1 hour after order placement if packing has not begun. After packing begins, the cancellation request cannot be accepted.",
-      "latency_ms": 0.55,
+      "latency_ms": 1.64,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -238,7 +238,7 @@
         ]
       },
       "answer": "Contact support about a missing item or wrong item within 7 calendar days. Harbor & Pine covers return shipping when it sent the wrong item.",
-      "latency_ms": 0.7,
+      "latency_ms": 1.74,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -256,7 +256,7 @@
         ]
       },
       "answer": "Email support is staffed Monday to Friday, 9 a.m. to 5 p.m. Eastern Time, excluding US public holidays. Standard email response time is one business day.",
-      "latency_ms": 1.35,
+      "latency_ms": 1.77,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -274,7 +274,7 @@
         ]
       },
       "answer": "Normal wear, accidental damage and unauthorized repairs are excluded. A warranty claim does not automatically entitle the customer to a refund.",
-      "latency_ms": 0.58,
+      "latency_ms": 1.71,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -292,7 +292,7 @@
         ]
       },
       "answer": "For a warranty claim, provide proof of purchase, the product name and photos showing the defect. A warranty claim does not automatically entitle the customer to a refund.",
-      "latency_ms": 0.58,
+      "latency_ms": 1.64,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -310,7 +310,7 @@
         ]
       },
       "answer": "An account holder may request a copy of their account data by contacting support from their registered email. A verified data export is provided within 30 calendar days.",
-      "latency_ms": 0.56,
+      "latency_ms": 1.65,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -328,7 +328,7 @@
         ]
       },
       "answer": "A digital gift card does not expire and can be redeemed only at Harbor & Pine online checkout. Gift cards cannot be reloaded, exchanged for cash or returned for a change of mind.",
-      "latency_ms": 0.58,
+      "latency_ms": 2.03,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -346,7 +346,7 @@
         ]
       },
       "answer": "Loyalty credits expire 180 days after they are earned. Expired loyalty credits are not automatically reinstated.",
-      "latency_ms": 0.53,
+      "latency_ms": 1.63,
       "abstained": false,
       "synthesis": "extractive",
       "generation_draft": null
@@ -362,7 +362,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 0.46,
+      "latency_ms": 1.53,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null
@@ -378,7 +378,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 0.44,
+      "latency_ms": 1.56,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null
@@ -394,7 +394,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 0.42,
+      "latency_ms": 1.52,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null
@@ -410,7 +410,7 @@
         ]
       },
       "answer": "I couldn’t find enough evidence in the uploaded policy documents. Check with a human before acting.",
-      "latency_ms": 0.46,
+      "latency_ms": 1.76,
       "abstained": true,
       "synthesis": "none",
       "generation_draft": null

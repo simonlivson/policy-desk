@@ -76,8 +76,7 @@ def run(mode, k):
                     draft_rouge.append(dr)
                     draft_bleu.append(db)
                 if result["sources"] and pp_available:
-                    used = {s["id"] for s in result["sources"] if s["used"]}
-                    source_passages = [p for p,_ in ranks["faiss"] if p.id in used]
+                    source_passages = [p for p, _ in ranks["faiss"]]
                     pp.append(cpu_models.reference_perplexity(desk.generation_input(question, source_passages),
                                                                row["reference"]))
             observations.append({"question": question, "expected_pages": sorted(truth),

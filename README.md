@@ -7,10 +7,10 @@ My [first hackathon](https://github.com/simonlivson/crypto-market-explorer) used
 
 ## What it does
 
-- Starts with five fictional policy files (17 short sections), and accepts small text-based PDFs or UTF-8 TXT files.
-- Uses the document's page or TXT section number in every cited result.
+- Starts with five fictional policy files (17 short sections), and accepts small text-based PDFs, Word DOCX and UTF-8 TXT files.
+- Cites the PDF page or logical DOCX/TXT section. DOCX section numbers are not physical Word page numbers.
 - Creates MiniLM embeddings on CPU and searches an exact FAISS index.
-- Generates a draft with FLAN-T5 Small, then displays only complete sentences that occur in the selected evidence. If the model supplies no such sentence, the system labels and uses an extractive fallback. Sources are always available for review on supported answers.
+- Generates a draft with FLAN-T5 Small, then displays only complete sentences that occur in the selected evidence. If no draft sentence matches, the system labels and uses direct extraction from qualifying sources, or abstains if that fails. Sources are always available for review on supported answers.
 - Compares retrieval against a character n-gram TF-IDF baseline; evaluates search and summary separately.
 - Provides both a Streamlit UI and a lightweight browser UI on the FastAPI server, plus a read-only optional MCP integration.
 
@@ -38,7 +38,7 @@ Open <http://localhost:8000> for the browser app or <http://localhost:8000/docs>
 python -m streamlit run policy_desk/ui.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false
 ```
 
-On Windows run `.\.venv\Scripts\python.exe -m streamlit run policy_desk/ui.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false`. The Streamlit client runs at <http://localhost:8501>. No API key or GPU is needed. The one-time HTTPS download is about 116 MiB and verifies pinned SHA-256 checksums. First query loads the models; later requests reuse them. Run without the mode variable (or set `POLICY_DESK_MODE=offline`) for TF-IDF plus extraction, with no model downloads. Offline output is **not** Transformer generation.
+On Windows run `.\.venv\Scripts\python.exe -m streamlit run policy_desk/ui.py --server.address 127.0.0.1 --server.headless true --browser.gatherUsageStats false`. The Streamlit client runs at <http://localhost:8501>. No API key or GPU is needed. The one-time HTTPS download is about 116 MiB and verifies pinned SHA-256 checksums. First query loads the models; later requests reuse them. Run without the mode variable (or set `POLICY_DESK_MODE=offline`) for TF-IDF plus extraction, with no model downloads. Offline output is **not** Transformer generation. To re-index demo files from an older version, set `POLICY_DB` to a new path and upload them again. This leaves the original SQLite database untouched.
 
 ```bash
 docker compose up --build
@@ -50,16 +50,16 @@ This recipe builds and downloads the model at build time, binds the browser/API 
 
 1. Ask: **My parcel arrived damaged. How soon should I report it, and what proof do I need?** Open the used source, **support.txt, page 1**. It says to report within **7 calendar days**, include your order number and photos of the damaged item, packaging and shipping label, and keep the packaging while the case is reviewed.
 2. Ask: **Do you offer a student discount?** The seed library has no student-discount policy, so the demo should abstain.
-3. Optional: upload a fictional TXT/PDF, ask about its new policy, then reopen the running app with the same SQLite file to show persistence.
+3. Optional: upload a fictional PDF, DOCX or TXT, ask about its new policy, then reopen the running app with the same SQLite file to show persistence.
 
 ## How the pieces fit
 
 ```text
-PDF/TXT → pypdf / text decoding → page-aware chunks → SQLite document + passage rows
+PDF/DOCX/TXT → extract + clean → page/section chunks → SQLite document + passage rows
                                                          |
                                     MiniLM → normalized embeddings → FAISS exact index
                                                          |
-Question → FastAPI → embed question → rank passages → evidence check → FLAN-T5 draft
+Question → FastAPI → rank passages → evidence check → bounded top-k context → FLAN-T5 draft
                                                          |                 |
                                               no evidence: abstain    verbatim check / fallback
                                                                            |
@@ -67,10 +67,18 @@ Question → FastAPI → embed question → rank passages → evidence check →
 ```
 
 - **SQL vs FAISS:** SQLite stores source IDs, names and original passage text. FAISS stores vectors in memory for comparison; the API rebuilds the vector index when documents change or a process restarts.
-- **Chunking:** max 120 words with 25-word overlap. This is a small, approximate CPU-friendly window, not a fixed tokenizer count. The MiniLM tokenizer truncates at 256 tokens and FLAN-T5 at 512. This demo uses batches of at most four for embedding and an exact index, not an approximate production design.
+- **Chunking:** Uses the pinned MiniLM WordPiece tokenizer. Target 224 tokens, hard cap 240 before special tokens, with about 40 tokens of overlap. Short sections stay intact. PDF cleanup strips repeated short edge lines conservatively across multiple pages.
 - **Model and runtime:** the code uses two CPU threads per ONNX session, length-bounded generation, and pinned quantized model exports from Hugging Face: [MiniLM](https://huggingface.co/Xenova/all-MiniLM-L6-v2) and [FLAN-T5](https://huggingface.co/Xenova/flan-t5-small).
 - **MCP:** [run the optional local read-only MCP adapter](docs/MCP.md). This exposes existing search and library functions to an MCP client; a separate bounded model-routed CLI can choose one of two read-only MCP tools. The core app is not an autonomous agent.
 - **Separate manual controls:** no LoRA, no supervised or unsupervised model training, no claim of production ML, and no automated customer reply. The app is a prototype with a trained model doing inference.
+
+## CPU trade-offs and model choice
+
+- **Why FLAN-T5 Small:** I chose a compact, instruction-tuned T5 model with pinned quantized ONNX exports so it could run locally on CPU. BART and vanilla T5 were alternatives in the brief, not measured comparisons in this demo.
+- **Chunking and embeddings:** A medium window keeps nearby policy clauses together; overlap protects boundary text at the cost of repeating some tokens. The chunk ceiling leaves headroom below the MiniLM encoder's 256-token limit. Embeddings run in batches of up to four; the same packaged tokenizer makes ingestion consistent in both modes.
+- **Exact index:** FAISS IndexFlatIP compares each normalized vector directly. It needs no IVF training or tuning, which is appropriate for 17 short sections. It also scans all stored vectors, so I would benchmark latency and memory before using it on a much larger corpus.
+- **Generation is per question:** The API handles one query at a time per generation call; there is no queue to batch unrelated questions. Once the evidence gate passes, the default three ranked passages each get space in a 512-token FLAN prompt. Longer passages are excerpted rather than silently dropping the third. Output is capped at 56 tokens. Only complete sentences from the qualifying evidence can be displayed; the app falls back to direct extraction or abstains.
+- **Latency:** Measure warm lookup and generation separately from model downloads and startup. See the [evaluation report](docs/EVALUATION.md) for the observed cost of the ML path and the fallback rate.
 
 ## Reproduce the evaluation
 
@@ -90,7 +98,7 @@ Read [evaluation notes](docs/EVALUATION.md) and both JSON reports for per-case s
 
 The decision is whether a support rep has enough policy evidence to act, not whether a chatbot can sound certain. The intended value is faster lookup and more consistent handling, not a measured dollar saving. In a real pilot, compare median lookup time and rate of correct policy decisions with and without the app on unseen, human-reviewed support cases.
 
-The sources can still be outdated, contradictory, or irrelevant. A copied sentence is not proof it answers the question or covers every condition. PDF extraction excludes OCR; this is a single shared local demo library, not a multi-tenant service. A public or work-data version needs authentication, per-user access, upload isolation, deletion and retention, and verified hosting and privacy controls.
+The sources can still be outdated, contradictory, or irrelevant. A copied sentence is not proof it answers the question or covers every condition. PDF extraction excludes OCR, and automatic folder watching is not implemented. This is a single shared local demo library, not a multi-tenant service. A public or work-data version needs authentication, per-user access, upload isolation, deletion and retention, and verified hosting and privacy controls.
 
 ## Find your way around Policy Desk
 

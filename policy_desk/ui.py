@@ -30,7 +30,7 @@ except httpx.HTTPError:
 with st.sidebar:
     st.header("Policy library")
     st.caption("Demo data only. Search mode: " + health["mode"])
-    file = st.file_uploader("Add a fictional PDF or TXT (2 MiB max)", type=["pdf", "txt"])
+    file = st.file_uploader("Add a fictional PDF, DOCX or TXT (2 MiB max)", type=["pdf", "docx", "txt"])
     if st.button("Index document", disabled=file is None):
         try:
             result = CLIENT.post(API + "/upload", files={"file": (file.name, file.getvalue())},
@@ -68,7 +68,8 @@ if result := st.session_state.get("answer"):
         st.text(result["answer"])
         st.subheader("Check the sources")
         for s in result["sources"]:
-            with st.expander(f"{s['document']} · Page {s['page']} · Passage {s['number']}"
+            location = "Section" if s["document"].lower().endswith(".docx") else "Page"
+            with st.expander(f"{s['document']} · {location} {s['page']} · Passage {s['number']}"
                              + (" · used" if s["used"] else ""), expanded=s["used"]):
                 st.text(s["text"])
     st.caption(f"{result['retrieval']} / {result['synthesis']} · {result['latency_ms']} ms")
